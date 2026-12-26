@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Flavyo — videomaker e editor de eventos em Belo Horizonte e região. 57 reels editados e postados, +40 eventos gravados. Veja os trabalhos." />
+<link rel="icon" href="data:," />
+<title>Flavyo — Videomaker e editor de eventos em BH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --branco:#FFFFFF;
+    --off:#FAF6EE;
+    --marfim:#F3EAD8;
+    --dourado:#B08D1E;
+    --lustre:#C9A227;
+    --ouro-claro:#E8C766;
+    --ouro-profundo:#7A5E12;
+    --ink:#3A2C0D;
+    --muted:#75633A;
+    --linha:#E9DCBE;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Jost",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--branco);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.55;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+  /* ---------- assinatura: anel dourado com gotas de cristal ---------- */
+  .assinatura{display:block;margin-inline:auto}
+  .assinatura .anel{fill:none;stroke:var(--dourado);stroke-width:5;stroke-linecap:round}
+  .assinatura .fio{stroke:var(--lustre);stroke-width:2.5}
+  .assinatura .gota{fill:var(--ouro-claro);stroke:var(--dourado);stroke-width:1.6}
+  .assinatura .ponto{fill:var(--lustre)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(560px 380px at 50% -60px,rgba(232,199,102,.35),transparent 70%),
+      linear-gradient(180deg,var(--off),var(--branco) 78%);
+    padding:44px 0 56px;text-align:center;overflow:hidden;
+  }
+  .hero .assinatura{width:92px;height:auto}
+  .nome-caps{
+    margin:14px 0 0;font-size:15px;font-weight:600;letter-spacing:.55em;text-indent:.55em;
+    color:var(--ouro-profundo);text-transform:uppercase;
+  }
+  .hero h1{
+    margin:6px 0 0;font-family:var(--serif);font-weight:600;
+    font-size:clamp(56px,15vw,96px);line-height:1.02;letter-spacing:.01em;
+  }
+  .hero h1 em{font-style:italic;color:var(--dourado)}
+  .hero .cargo{
+    margin:14px auto 0;max-width:34ch;font-size:clamp(19px,5vw,23px);line-height:1.4;color:var(--ink);
+  }
+  .hero .cargo strong{font-weight:600}
+  .hero .prova{
+    margin:12px auto 0;max-width:42ch;color:var(--muted);font-size:16px;
+  }
+  .hero .prova a{color:var(--ouro-profundo);font-weight:600;text-decoration:none;border-bottom:1px solid var(--ouro-claro);padding-bottom:1px}
+  .hero-foto{
+    margin:34px auto 0;width:min(340px,82vw);position:relative;
+  }
+  .hero-foto::before{
+    content:"";position:absolute;inset:-12px;border:1.5px solid var(--lustre);
+    border-radius:999px 999px 18px 18px;pointer-events:none;
+  }
+  .hero-foto::after{
+    content:"";position:absolute;inset:-22px;border:1px solid var(--linha);
+    border-radius:999px 999px 24px 24px;pointer-events:none;
+  }
+  .hero-foto img{
+    width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 22%;
+    border-radius:999px 999px 14px 14px;
+  }
+  .hero .assinatura-frase{
+    margin:20px auto 0;font-family:var(--serif);font-style:italic;font-weight:600;
+    font-size:clamp(26px,6.5vw,34px);line-height:1.2;color:var(--ouro-profundo);
+  }
+  .hero .assinatura-frase span{display:block;margin-top:6px;font-family:var(--sans);font-style:normal;font-weight:500;font-size:15.5px;letter-spacing:.06em;color:var(--muted)}
+  .showreel{margin:34px auto 0;width:min(340px,84vw);position:relative}
+  .showreel::before{
+    content:"";position:absolute;inset:-12px;border:1.5px solid var(--lustre);
+    border-radius:999px 999px 18px 18px;pointer-events:none;z-index:2;
+  }
+  .showreel::after{
+    content:"";position:absolute;inset:-22px;border:1px solid var(--linha);
+    border-radius:999px 999px 24px 24px;pointer-events:none;
+  }
+  .showreel video{
+    display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--marfim);
+    border-radius:999px 999px 14px 14px;cursor:pointer;
+  }
+  .showreel .play-grande{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+    width:78px;height:78px;border-radius:50%;border:2px solid rgba(255,253,244,.9);
+    background:linear-gradient(135deg,var(--lustre),var(--dourado));cursor:pointer;
+    display:grid;place-items:center;box-shadow:0 16px 36px rgba(122,94,18,.4);
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  .showreel .play-grande svg{width:28px;height:28px;fill:#FFFDF4;margin-left:4px}
+  .showreel.tocando .play-grande{
+    left:auto;right:14px;top:auto;bottom:44px;transform:none;
+    width:48px;height:48px;opacity:.94;display:flex;align-items:center;justify-content:center;
+  }
+  .showreel.tocando .play-grande svg{display:none}
+  .showreel.tocando .play-grande::before,
+  .showreel.tocando .play-grande::after{
+    content:"";width:5px;height:18px;border-radius:2px;background:#FFFDF4;margin:0 2.5px;
+  }
+  .showreel figcaption{
+    margin-top:18px;text-align:center;color:var(--muted);font-size:14.5px;
+  }
+  .showreel figcaption b{color:var(--ouro-profundo);font-weight:600}
+  .hero-acoes{margin-top:38px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 26px;
+    border-radius:999px;font-size:16px;font-weight:600;letter-spacing:.04em;text-decoration:none;
+    transition:transform .18s ease,background .18s ease,color .18s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-ouro{background:linear-gradient(135deg,var(--lustre),var(--dourado));color:#FFFDF4;box-shadow:0 10px 24px rgba(176,141,30,.28)}
+  .btn-linha{border:1.5px solid var(--dourado);color:var(--ouro-profundo);background:var(--branco)}
+  .btn svg{width:18px;height:18px;flex:none}
+
+  .numeros{
+    margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);
+  }
+  .numeros div{padding:18px 8px}
+  .numeros div + div{border-left:1px solid var(--linha)}
+  .numeros b{display:block;font-family:var(--serif);font-size:clamp(30px,8vw,42px);font-weight:600;line-height:1;color:var(--ouro-profundo)}
+  .numeros span{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;color:var(--muted)}
+
+  /* ---------- seções ---------- */
+  section{padding:64px 0}
+  .sec-cab{max-width:640px}
+  .sec-cab .risco{width:44px;height:2px;background:var(--lustre);border-radius:2px;margin-bottom:16px}
+  .sec-cab h2{
+    margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(36px,9vw,52px);line-height:1.08;
+  }
+  .sec-cab h2 em{font-style:italic;color:var(--dourado)}
+  .sec-cab p{margin:14px 0 0;color:var(--muted);font-size:17px}
+
+  /* o que eu faço */
+  .faz{margin-top:36px;border-top:1px solid var(--linha)}
+  .faz article{
+    display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;
+    padding:26px 2px;border-bottom:1px solid var(--linha);
+  }
+  .faz .icone{
+    width:52px;height:52px;border:1.5px solid var(--lustre);border-radius:50%;
+    display:grid;place-items:center;background:var(--off);
+  }
+  .faz .icone svg{width:26px;height:26px;stroke:var(--dourado);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .faz h3{margin:2px 0 0;font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.15}
+  .faz p{margin:6px 0 0;color:var(--muted);max-width:56ch}
+
+  /* trabalhos em destaque */
+  .destaque-sec{background:linear-gradient(180deg,var(--off),var(--branco));border-top:1px solid var(--linha)}
+  .grade{margin-top:38px;display:grid;grid-template-columns:repeat(2,1fr);gap:26px 16px}
+  .trabalho{text-decoration:none;display:block}
+  .trabalho .capa{position:relative;border-radius:16px;overflow:hidden;background:var(--marfim)}
+  .trabalho .capa img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s ease}
+  .trabalho:hover .capa img{transform:scale(1.04)}
+  .trabalho .play{
+    position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;
+    background:rgba(255,253,244,.94);display:grid;place-items:center;
+    box-shadow:0 6px 18px rgba(58,44,13,.25);
+  }
+  .trabalho .play svg{width:16px;height:16px;fill:var(--dourado);margin-left:2px}
+  .trabalho .tag{
+    position:absolute;top:12px;left:12px;padding:4px 11px;border-radius:999px;
+    background:rgba(255,253,244,.92);color:var(--ouro-profundo);
+    font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .trabalho h3{margin:14px 0 0;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.18}
+  .trabalho p{
+    margin:5px 0 0;color:var(--muted);font-size:15px;line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .trabalho .ver{
+    margin-top:9px;display:inline-flex;align-items:center;gap:6px;
+    color:var(--ouro-profundo);font-weight:600;font-size:15px;
+  }
+  .trabalho .ver svg{width:15px;height:15px;stroke:var(--dourado);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .trabalho .caso-meta{
+    margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 8px;
+  }
+  .trabalho .caso-meta span{
+    font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--ouro-profundo);background:var(--marfim);padding:3px 10px;border-radius:999px;
+  }
+
+  /* como funciona + prova social */
+  .passos{margin-top:38px;display:grid;gap:18px}
+  .passo{
+    border:1px solid var(--linha);border-radius:18px;padding:28px 24px;background:var(--branco);
+  }
+  .passo b{
+    display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+    border:1.5px solid var(--lustre);background:var(--off);
+    font-family:var(--serif);font-size:24px;font-weight:600;color:var(--dourado);
+  }
+  .passo h3{margin:16px 0 0;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.15}
+  .passo p{margin:8px 0 0;color:var(--muted)}
+  .prova-sec{background:var(--off);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+  .collabs{margin-top:34px;border-top:1px solid var(--linha)}
+  .collabs a{
+    display:grid;grid-template-columns:1fr 30px;gap:12px;align-items:center;
+    padding:20px 2px;border-bottom:1px solid var(--linha);text-decoration:none;
+  }
+  .collabs h3{margin:0;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2}
+  .collabs p{margin:4px 0 0;color:var(--muted);font-size:15px}
+  .collabs .seta{
+    width:30px;height:30px;border:1.5px solid var(--linha);border-radius:50%;
+    display:grid;place-items:center;background:var(--branco);justify-self:end;
+  }
+  .collabs .seta svg{width:14px;height:14px;stroke:var(--dourado);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* bastidores */
+  .bastidores{margin-top:38px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .bastidores figure{margin:0}
+  .bastidores img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+  .bastidores figure.larga{grid-column:1/-1}
+  .bastidores figure.larga img{aspect-ratio:16/10}
+  .bastidores figcaption{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.4}
+  .bastidores figcaption b{color:var(--ink);font-weight:600}
+
+  /* faq */
+  .faq{margin-top:34px;border-top:1px solid var(--linha)}
+  .faq details{border-bottom:1px solid var(--linha)}
+  .faq summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:22px 2px;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.25;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:"+";flex:none;width:34px;height:34px;border:1.5px solid var(--lustre);border-radius:50%;
+    display:grid;place-items:center;font-family:var(--sans);font-size:20px;font-weight:500;color:var(--dourado);
+  }
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:0;padding:0 44px 24px 2px;color:var(--muted);max-width:62ch}
+
+  /* lista completa + filtro */
+  .filtros{margin-top:30px;display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    appearance:none;border:1.5px solid var(--linha);background:var(--branco);color:var(--muted);
+    min-height:44px;padding:9px 18px;border-radius:999px;font-family:var(--sans);
+    font-size:15px;font-weight:500;cursor:pointer;transition:all .18s ease;
+  }
+  .chip[aria-pressed="true"]{
+    background:linear-gradient(135deg,var(--lustre),var(--dourado));
+    border-color:var(--dourado);color:#FFFDF4;font-weight:600;
+  }
+  .contagem{margin:18px 0 0;color:var(--muted);font-size:15px}
+  .contagem b{color:var(--ouro-profundo)}
+  .lista{margin-top:14px;border-top:1px solid var(--linha)}
+  .reel{
+    display:grid;grid-template-columns:1fr 30px;gap:12px;align-items:center;
+    padding:18px 2px;border-bottom:1px solid var(--linha);text-decoration:none;
+  }
+  .reel .num{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--lustre);text-align:center}
+  .reel h3{margin:0;font-size:17.5px;font-weight:600;line-height:1.3}
+  .reel p{margin:3px 0 0;color:var(--muted);font-size:14.5px;line-height:1.45}
+  .reel .meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+  .reel .cat{
+    font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ouro-profundo);background:var(--marfim);padding:3px 10px;border-radius:999px;
+  }
+  .reel .url{font-size:13px;color:var(--dourado);word-break:break-all}
+  .reel .seta{
+    width:30px;height:30px;border:1.5px solid var(--linha);border-radius:50%;
+    display:grid;place-items:center;justify-self:end;
+  }
+  .reel .seta svg{width:14px;height:14px;stroke:var(--dourado);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .reel[hidden]{display:none}
+
+  /* bastidores / sobre */
+  .sobre{background:var(--off);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+  .sobre-grade{display:grid;gap:36px}
+  .sobre-foto{position:relative;width:min(380px,88vw);margin-inline:auto}
+  .sobre-foto::before{
+    content:"";position:absolute;inset:-12px;border:1.5px solid var(--lustre);
+    border-radius:18px;pointer-events:none;
+  }
+  .sobre-foto img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%;border-radius:14px}
+  .sobre-txt p{margin:16px 0 0;color:var(--muted);max-width:58ch}
+  .sobre-txt p strong{color:var(--ink);font-weight:600}
+  .processo{margin-top:30px;display:grid;gap:0;border-top:1px solid var(--linha)}
+  .processo div{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 2px;border-bottom:1px solid var(--linha);align-items:baseline}
+  .processo b{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--lustre);line-height:1}
+  .processo h3{margin:0;font-size:17.5px;font-weight:600}
+  .processo p{margin:3px 0 0;color:var(--muted);font-size:15px}
+
+  /* banner lustres + contato */
+  .banner{position:relative}
+  .banner img{width:100%;height:min(62vh,520px);object-fit:cover;object-position:50% 18%}
+  .banner figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:56px 20px 20px;text-align:center;
+    background:linear-gradient(180deg,transparent,rgba(43,32,6,.72));
+    color:#FFF8E6;font-family:var(--serif);font-style:italic;font-size:clamp(22px,6vw,32px);line-height:1.25;
+  }
+  figure.banner{margin:0}
+  .contato{text-align:center;padding:72px 0 64px;background:radial-gradient(520px 340px at 50% 115%,rgba(232,199,102,.4),transparent 70%)}
+  .contato .assinatura{width:76px;height:auto}
+  .contato h2{margin:18px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(36px,9vw,52px);line-height:1.1}
+  .contato h2 em{font-style:italic;color:var(--dourado)}
+  .contato p{margin:14px auto 0;max-width:44ch;color:var(--muted)}
+  .contato .hero-acoes{margin-top:30px}
+  footer{
+    border-top:1px solid var(--linha);padding:26px 20px;text-align:center;
+    color:var(--muted);font-size:14px;background:var(--off);
+  }
+  footer .nome-caps{margin:0 0 8px;font-size:13px}
+
+  /* barra fixa inferior */
+  .barra{
+    position:fixed;left:50%;transform:translateX(-50%);z-index:20;
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;gap:6px;padding:6px;border-radius:999px;
+    background:rgba(255,253,244,.94);border:1px solid var(--linha);
+    box-shadow:0 14px 34px rgba(122,94,18,.22);backdrop-filter:blur(8px);
+    width:max-content;max-width:calc(100vw - 24px);
+  }
+  .barra a{
+    display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:11px 22px;
+    border-radius:999px;text-decoration:none;font-weight:600;font-size:15.5px;white-space:nowrap;
+  }
+  .barra .b-trab{color:var(--ouro-profundo)}
+  .barra .b-insta{background:linear-gradient(135deg,var(--lustre),var(--dourado));color:#FFFDF4}
+  .barra svg{width:17px;height:17px;flex:none}
+
+  .revela{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .revela.visivel{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .revela{opacity:1;transform:none;transition:none}
+    .trabalho .capa img{transition:none}
+  }
+
+  @media (min-width:760px){
+    .hero{padding:64px 0 72px;text-align:left}
+    .hero-grade{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+    .hero .assinatura{margin-inline:0}
+    .nome-caps{text-indent:0}
+    .hero .cargo,.hero .prova{margin-inline:0}
+    .hero-acoes{justify-content:flex-start}
+    .hero-foto{margin:0 auto;width:min(360px,100%)}
+    .hero .assinatura-frase{margin-inline:0}
+    .showreel{margin:0 auto;width:min(340px,100%)}
+    .passos{grid-template-columns:repeat(3,1fr);gap:22px}
+    .bastidores{grid-template-columns:repeat(4,1fr);gap:20px}
+    .bastidores figure.larga{grid-column:span 2}
+    .bastidores figure.larga img{aspect-ratio:auto;height:100%}
+    .numeros{margin-top:56px}
+    .grade{grid-template-columns:repeat(3,1fr);gap:38px 24px}
+    .faz article{grid-template-columns:64px 1fr;gap:22px}
+    .faz .icone{width:64px;height:64px}
+    .sobre-grade{grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+    .contato .hero-acoes{justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grade">
+      <div>
+        <svg class="assinatura" viewBox="0 0 120 104" role="img" aria-label="Assinatura Flavyo: anel dourado com gotas de cristal">
+          <path class="anel" d="M38 22 A 42 42 0 1 0 82 22" />
+          <line class="fio" x1="46" y1="14" x2="46" y2="30" />
+          <line class="fio" x1="60" y1="10" x2="60" y2="34" />
+          <line class="fio" x1="74" y1="14" x2="74" y2="30" />
+          <path class="gota" d="M46 30 c5 7 5 12 0 15 c-5 -3 -5 -8 0 -15" />
+          <path class="gota" d="M60 34 c6 8 6 14 0 17 c-6 -3 -6 -9 0 -17" />
+          <path class="gota" d="M74 30 c5 7 5 12 0 15 c-5 -3 -5 -8 0 -15" />
+          <circle class="ponto" cx="24" cy="52" r="2.6" />
+          <circle class="ponto" cx="96" cy="52" r="2.6" />
+          <circle class="ponto" cx="60" cy="94" r="2.6" />
+        </svg>
+        <p class="nome-caps">Flavyo</p>
+        <h1>Filmo e edito<br /><em>eventos</em> em BH</h1>
+        <p class="cargo"><strong>Videomaker e editor de eventos</strong> em Belo Horizonte e região — casamentos, 15 anos e festas.</p>
+        <p class="prova">Editor oficial do <a href="https://www.instagram.com/darlenlimalustres_oficial/" target="_blank" rel="noopener">@darlenlimalustres_oficial</a>, com o olhar de quem vive o evento por dentro.</p>
+        <p class="assinatura-frase">“Do bruto ao reels pronto.”<span>Filmo, edito e automatizo com IA</span></p>
+        <div class="hero-acoes">
+          <a class="btn btn-ouro" href="#trabalhos">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            Ver meus trabalhos
+          </a>
+          <a class="btn btn-linha" href="https://www.instagram.com/_vilmar_munizz/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+            @_vilmar_munizz
+          </a>
+        </div>
+      </div>
+      <figure class="showreel" id="showreel" style="margin-bottom:0">
+        <video id="showreel-video" src="assets/showreel-flavyo.mp4" poster="assets/showreel-capa.jpg" muted loop playsinline preload="metadata" aria-label="Showreel do Flavyo: lustres de cristal, bolo e decoração de eventos que ele filmou"></video>
+        <button class="play-grande" id="showreel-play" type="button" aria-label="Assistir ao showreel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+        </button>
+        <figcaption><b>Showreel</b> · imagens reais de eventos que filmei</figcaption>
+      </figure>
+    </div>
+
+    <div class="numeros" aria-label="Resumo do trabalho">
+      <div><b>57</b><span>reels editados e postados</span></div>
+      <div><b>+40</b><span>eventos gravados</span></div>
+      <div><b>BH</b><span>e região — casamentos, 15 anos e eventos</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= O QUE EU FAÇO ================= -->
+<section aria-labelledby="faz-titulo">
+  <div class="wrap">
+    <div class="sec-cab revela">
+      <div class="risco"></div>
+      <h2 id="faz-titulo">O que eu <em>faço</em></h2>
+      <p>Estou dentro do evento do começo ao fim: na montagem, na festa e na edição.</p>
+    </div>
+    <div class="faz">
+      <article class="revela">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="13" height="10" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg>
+        </div>
+        <div>
+          <h3>Captação no evento</h3>
+          <p>Filmo os momentos que contam a história da festa: a decoração pronta, os lustres acendendo, a entrada, a pista cheia. Bastidor e resultado, sem atrapalhar quem está celebrando.</p>
+        </div>
+      </article>
+      <article class="revela">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/><path d="M8 3v18" stroke-width="2.1"/><path d="M8 3l2.4 2.5L8 8l-2.4-2.5z" fill="var(--ouro-claro)"/></svg>
+        </div>
+        <div>
+          <h3>Edição de reels</h3>
+          <p>Transformo o material bruto em reels com ritmo, corte no tempo da música e começo que prende. É o trabalho que faço toda semana, evento após evento.</p>
+        </div>
+      </article>
+      <article class="revela">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v3M12 6c-4.5 0-7 2.6-7 6M12 6c4.5 0 7 2.6 7 6"/><path d="M5 12v2.2M19 12v2.2M8.5 10.4v3M15.5 10.4v3M12 9.5v4"/><circle cx="5" cy="16.6" r="1.5"/><circle cx="19" cy="16.6" r="1.5"/><circle cx="8.5" cy="15.6" r="1.5"/><circle cx="15.5" cy="15.6" r="1.5"/><circle cx="12" cy="15.8" r="1.6"/></svg>
+        </div>
+        <div>
+          <h3>Eventos de alto padrão</h3>
+          <p>Casamentos, 15 anos, lançamentos e showrooms em Belo Horizonte e região, ao lado de cerimoniais, decoradores e espaços parceiros.</p>
+        </div>
+      </article>
+      <article class="revela">
+        <div class="icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+        </div>
+        <div>
+          <h3>Automação com IA</h3>
+          <p>Uso IA para acelerar o caminho do material bruto ao reels pronto — seleção, ritmo e acabamento — sem perder o olhar de quem estava no evento.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRABALHOS EM DESTAQUE ================= -->
+<section class="destaque-sec" id="trabalhos" aria-labelledby="trab-titulo">
+  <div class="wrap">
+    <div class="sec-cab revela">
+      <div class="risco"></div>
+      <h2 id="trab-titulo">Trabalhos em <em>destaque</em></h2>
+      <p>Uma seleção dos reels que filmei e editei em casamentos, festas e lançamentos. Toca em um para assistir no Instagram.</p>
+    </div>
+
+    <div class="grade">
+      <a class="trabalho revela" href="https://www.instagram.com/reel/DP9PfmMjgZb/" target="_blank" rel="noopener">
+        <div class="capa">
+          <img src="assets/reel-cata-cristais.jpg" alt="Lustre Cata de Cristais gigante sobre salão decorado com flores rosas" loading="lazy" />
+          <span class="tag">Lançamento</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </div>
+        <h3>Lustre Cata de Cristais</h3>
+        <p>Estrutura versátil e moderna em cristais sobre o salão, um dos reels mais curtidos do perfil.</p>
+        <span class="caso-meta"><span>Lançamento</span><span>Reels vertical</span><span>Postado em out/2025</span><span>Edição</span></span>
+        <span class="ver">Assistir no Instagram <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="trabalho revela" href="https://www.instagram.com/reel/DVLdyMAkie3/" target="_blank" rel="noopener">
+        <div class="capa">
+          <img src="assets/reel-representatividade.jpg" alt="Prova de roupa em frente ao espelho para o reels Representatividade" loading="lazy" />
+          <span class="tag">Evento</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </div>
+        <h3>Representatividade</h3>
+        <p>Um look todo de cristais e uma história inteira para contar: brilhar também é representar.</p>
+        <span class="caso-meta"><span>Evento</span><span>Reels vertical</span><span>22 mil visualizações</span><span>Edição</span></span>
+        <span class="ver">Assistir no Instagram <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="trabalho revela" href="https://www.instagram.com/reel/Dgw_3MAvVLt/" target="_blank" rel="noopener">
+        <div class="capa">
+          <img src="assets/reel-jacquard.jpg" alt="Lustre de tecido jacquard vermelho com franjas pendurado em salão envidraçado" loading="lazy" />
+          <span class="tag">Lustre exclusivo</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </div>
+        <h3>Lustre de jacquard</h3>
+        <p>Do papel direto para o salão: o lustre de tecido jacquard que saiu do projeto e ganhou forma no evento.</p>
+        <span class="caso-meta"><span>Lustre exclusivo</span><span>Reels vertical</span><span>Postado em dez/2026</span><span>Edição</span></span>
+        <span class="ver">Assistir no Instagram <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="trabalho revela" href="https://www.instagram.com/reel/DT0oVDtjxNz/" target="_blank" rel="noopener">
+        <div class="capa">
+          <img src="assets/reel-baile-vogue.jpg" alt="Lustres de cristal sobre mesa de doces com rosas vermelhas nos 15 anos da Julia Mariano" loading="lazy" />
+          <span class="tag">15 anos</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </div>
+        <h3>Baile da Vogue — 15 anos</h3>
+        <p>Festa inspirada no Baile da Vogue para os 15 anos da Julia Mariano, com os lustres Tokyo, Provence e o lançamento do Lustre Rouge.</p>
+        <span class="caso-meta"><span>15 anos</span><span>Reels vertical</span><span>Postado em jan/2026</span><span>Captação e edição</span></span>
+        <span class="ver">Assistir no Instagram <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="trabalho revela" href="https://www.instagram.com/reel/DRFeeHOD3T8/" target="_blank" rel="noopener">
+        <div class="capa">
+          <img src="assets/reel-olimpo.jpg" alt="Lustres Olimpo de tubos de vidro acesos sobre mesa decorada com flores" loading="lazy" />
+          <span class="tag">Lançamento</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </div>
+        <h3>Dia D — Lustre Olimpo</h3>
+        <p>Edição do Dia D, com o lançamento do Lustre Olimpo, de tubos de vidro, no Liac e Lanai Eventos.</p>
+        <span class="caso-meta"><span>Lançamento</span><span>Reels vertical</span><span>Postado em nov/2025</span><span>Edição</span></span>
+        <span class="ver">Assistir no Instagram <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="trabalho revela" href="https://www.instagram.com/reel/DRK2hgND7SG/" target="_blank" rel="noopener">
+        <div class="capa">
+          <img src="assets/reel-mulheres.jpg" alt="Participantes no evento Mulheres que Empreendem, com painel da Giovanna Antonelli ao fundo" loading="lazy" />
+          <span class="tag">Evento</span>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </div>
+        <h3>Mulheres que Empreendem</h3>
+        <p>Patrocínio do evento com Giovanna Antonelli, no Calla Lily Eventos, cheio de cristais.</p>
+        <span class="caso-meta"><span>Evento</span><span>Reels vertical</span><span>Postado em nov/2025</span><span>Edição</span></span>
+        <span class="ver">Assistir no Instagram <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section aria-labelledby="como-titulo">
+  <div class="wrap">
+    <div class="sec-cab revela">
+      <div class="risco"></div>
+      <h2 id="como-titulo">Como <em>funciona</em></h2>
+      <p>Um olhar só do começo ao fim: quem filma é quem edita.</p>
+    </div>
+    <div class="passos">
+      <article class="passo revela">
+        <b>1</b>
+        <h3>Estou dentro do evento</h3>
+        <p>Chego na montagem e fico até a festa pronta: decoração, lustres acendendo, entrada e os momentos que contam a história.</p>
+      </article>
+      <article class="passo revela">
+        <b>2</b>
+        <h3>Edito pensando no reels</h3>
+        <p>Seleciono os melhores takes, corto no ritmo da música e uso automação com IA para acelerar o bruto sem perder o acabamento.</p>
+      </article>
+      <article class="passo revela">
+        <b>3</b>
+        <h3>Entrego pronto para postar</h3>
+        <p>O reels sai pronto para publicar, no padrão de quem posta toda semana: começo que prende e história completa em segundos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROVA SOCIAL ================= -->
+<section class="prova-sec" aria-labelledby="prova-titulo">
+  <div class="wrap">
+    <div class="sec-cab revela">
+      <div class="risco"></div>
+      <h2 id="prova-titulo">Quem já apareceu <em>comigo</em></h2>
+      <p>Collabs e parcerias reais dos reels que editei para a Darlen Lima Lustres. Toca para assistir.</p>
+    </div>
+    <div class="collabs">
+      <a class="revela" href="https://www.instagram.com/reel/DgPtpQtSV72/" target="_blank" rel="noopener">
+        <span><h3>Pri Gomes Cerimonial</h3><p>Collab no showroom do Darlen, com takes meus do evento.</p></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="revela" href="https://www.instagram.com/reel/DgZztPMyHd4/" target="_blank" rel="noopener">
+        <span><h3>RS Decoração Floral</h3><p>Ela apresentando o showroom, em reels editado por mim.</p></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="revela" href="https://www.instagram.com/reel/Dgr2YqzyNDi/" target="_blank" rel="noopener">
+        <span><h3>Fest Decor e Ana Ju Filmes</h3><p>Stories da Fest Decor com takes meus e da Ana Ju no showroom.</p></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="revela" href="https://www.instagram.com/reel/Dgw_3MAvVLt/" target="_blank" rel="noopener">
+        <span><h3>Lustre de jacquard</h3><p>Do papel direto para o salão: o projeto idealizado pela Luiza Fiorito, em reels editado por mim.</p></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="revela" href="https://www.instagram.com/reel/DTTMXvSj6VM/" target="_blank" rel="noopener">
+        <span><h3>Rony Alencastro</h3><p>Collab “Da mesma cidade, da mesma raiz”, sobre autenticidade e propósito.</p></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TODOS OS REELS ================= -->
+<section aria-labelledby="todos-titulo">
+  <div class="wrap">
+    <div class="sec-cab revela">
+      <div class="risco"></div>
+      <h2 id="todos-titulo">Acervo de <em>reels</em></h2>
+      <p>Reels postados que filmei e editei. Filtra pelo tipo de trabalho ou toca para assistir.</p>
+    </div>
+
+    <div class="filtros" role="group" aria-label="Filtrar reels por tipo">
+      <button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button class="chip" type="button" data-filtro="casamento" aria-pressed="false">Casamentos e 15 anos</button>
+      <button class="chip" type="button" data-filtro="lustre" aria-pressed="false">Lustres e lançamentos</button>
+      <button class="chip" type="button" data-filtro="evento" aria-pressed="false">Eventos e parcerias</button>
+      <button class="chip" type="button" data-filtro="showroom" aria-pressed="false">Showroom</button>
+      <button class="chip" type="button" data-filtro="cena" aria-pressed="false">Darlen em cena</button>
+    </div>
+    <p class="contagem" id="contagem" aria-live="polite"></p>
+
+    <div class="lista" id="lista">
+      <a class="reel" data-cat="casamento" href="https://www.instagram.com/reel/DhajChph6Ss/" target="_blank" rel="noopener">
+        <span><h3>Valsa do casal</h3><p>A valsa do casal em bodas no Ouahe Eventos, em Betim, com crédito de vídeo meu.</p>
+        <span class="meta"><span class="cat">Casamento</span><span class="url">instagram.com/reel/DhajChph6Ss</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="cena" href="https://www.instagram.com/reel/DhVFNCfStsr/" target="_blank" rel="noopener">
+        <span><h3>Não me procure no Natal</h3><p>Recado de Natal bem-humorado, direto do evento.</p>
+        <span class="meta"><span class="cat">Darlen em cena</span><span class="url">instagram.com/reel/DhVFNCfStsr</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="cena" href="https://www.instagram.com/reel/DhAyESdMtNo/" target="_blank" rel="noopener">
+        <span><h3>Representatividade — gola de cristais</h3><p>O look com a gola toda de cristais: brilhar também é representar.</p>
+        <span class="meta"><span class="cat">Darlen em cena</span><span class="url">instagram.com/reel/DhAyESdMtNo</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="evento" href="https://www.instagram.com/reel/Dg-YsSEuSy2/" target="_blank" rel="noopener">
+        <span><h3>Mulheres que Empreendem — noite de cristais</h3><p>Patrocínio da noite com Giovanna Antonelli no Calla Lily Eventos, tudo cheio de cristais.</p>
+        <span class="meta"><span class="cat">Evento</span><span class="url">instagram.com/reel/Dg-YsSEuSy2</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="showroom" href="https://www.instagram.com/reel/Dg-QaKqyDyp/" target="_blank" rel="noopener">
+        <span><h3>Novelinha do showroom</h3><p>O showroom ganhou vida e uma novelinha, depois do lançamento.</p>
+        <span class="meta"><span class="cat">Showroom</span><span class="url">instagram.com/reel/Dg-QaKqyDyp</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="casamento" href="https://www.instagram.com/reel/DhYSOMfvL4D/" target="_blank" rel="noopener">
+        <span><h3>Casamento primaveril em pleno outono</h3><p>Dublagem no casamento no Ouahe Eventos, com lustres e decoração primaveril.</p>
+        <span class="meta"><span class="cat">Casamento</span><span class="url">instagram.com/reel/DhYSOMfvL4D</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="showroom" href="https://www.instagram.com/reel/DhFuEmCSHK4/" target="_blank" rel="noopener">
+        <span><h3>Montagem × festa pronta — showroom</h3><p>Do showroom vazio à festa pronta: cada detalhe pensado para encantar.</p>
+        <span class="meta"><span class="cat">Showroom</span><span class="url">instagram.com/reel/DhFuEmCSHK4</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="lustre" href="https://www.instagram.com/reel/Dgw_3MAvVLt/" target="_blank" rel="noopener">
+        <span><h3>Lustre de jacquard — do papel ao salão</h3><p>O projeto idealizado pela Luiza Fiorito que saiu do papel e ganhou forma no salão, em edição minha.</p>
+        <span class="meta"><span class="cat">Lançamento</span><span class="url">instagram.com/reel/Dgw_3MAvVLt</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="showroom" href="https://www.instagram.com/reel/Dgr2YqzyNDi/" target="_blank" rel="noopener">
+        <span><h3>Fest Decor no showroom</h3><p>Stories da Fest Decor com takes meus e da Ana Ju Filmes no showroom.</p>
+        <span class="meta"><span class="cat">Showroom</span><span class="url">instagram.com/reel/Dgr2YqzyNDi</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="showroom" href="https://www.instagram.com/reel/DgZztPMyHd4/" target="_blank" rel="noopener">
+        <span><h3>RS Decoração Floral no showroom</h3><p>Ela mostrando e falando do showroom do Darlen Lima Lustres.</p>
+        <span class="meta"><span class="cat">Showroom</span><span class="url">instagram.com/reel/DgZztPMyHd4</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="showroom" href="https://www.instagram.com/reel/DgPtpQtSV72/" target="_blank" rel="noopener">
+        <span><h3>Pri Gomes Cerimonial no showroom</h3><p>Stories dela falando do showroom, junto com takes meus do evento.</p>
+        <span class="meta"><span class="cat">Showroom</span><span class="url">instagram.com/reel/DgPtpQtSV72</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="cena" href="https://www.instagram.com/reel/DgAOSndy5BA/" target="_blank" rel="noopener">
+        <span><h3>Trend do perfume do Zé Vaqueiro</h3><p>O cheiro é o mesmo, mas o cenário mudou bastante.</p>
+        <span class="meta"><span class="cat">Darlen em cena</span><span class="url">instagram.com/reel/DgAOSndy5BA</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="evento" href="https://www.instagram.com/reel/DVLdyMAkie3/" target="_blank" rel="noopener">
+        <span><h3>Representatividade</h3><p>Darlen falando da força de representar sua raça, sua cultura e sua história.</p>
+        <span class="meta"><span class="cat">Evento</span><span class="url">instagram.com/reel/DVLdyMAkie3</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="casamento" href="https://www.instagram.com/reel/DU3vjfQD_NX/" target="_blank" rel="noopener">
+        <span><h3>Passarela Espelhada Curva</h3><p>Lançamento no Casa Pampulha, casamento de Emilly Vick e Leozinn.</p>
+        <span class="meta"><span class="cat">Casamento</span><span class="url">instagram.com/reel/DU3vjfQD_NX</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="evento" href="https://www.instagram.com/reel/DUI2IILkfbb/" target="_blank" rel="noopener">
+        <span><h3>Treinamento NR35 e plataformas elevatórias</h3><p>Equipe certificada para trabalho em altura, com a Green Project e a Total Rental.</p>
+        <span class="meta"><span class="cat">Bastidores</span><span class="url">instagram.com/reel/DUI2IILkfbb</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="cena" href="https://www.instagram.com/reel/DUBppN8j8lc/" target="_blank" rel="noopener">
+        <span><h3>Quem falou do Darlen Lima pra vocês?</h3><p>Simples assim, cristais.</p>
+        <span class="meta"><span class="cat">Darlen em cena</span><span class="url">instagram.com/reel/DUBppN8j8lc</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="casamento" href="https://www.instagram.com/reel/DT0oVDtjxNz/" target="_blank" rel="noopener">
+        <span><h3>Baile da Vogue — 15 anos da Julia Mariano</h3><p>Lustres Tokyo, Provence, Curvas em Linhas e o lançamento do Lustre Rouge.</p>
+        <span class="meta"><span class="cat">15 anos</span><span class="url">instagram.com/reel/DT0oVDtjxNz</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="cena" href="https://www.instagram.com/reel/DTu1XHtjklz/" target="_blank" rel="noopener">
+        <span><h3>Me sequestrar não seria fácil</h3><p>Para sequestrar o Darlen, só com as três paixões dele: lustres, vinho e uma viagem.</p>
+        <span class="meta"><span class="cat">Darlen em cena</span><span class="url">instagram.com/reel/DTu1XHtjklz</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="evento" href="https://www.instagram.com/reel/DTTMXvSj6VM/" target="_blank" rel="noopener">
+        <span><h3>Da mesma cidade, da mesma raiz</h3><p>Collab com Rony Alencastro sobre autenticidade, visão e propósito.</p>
+        <span class="meta"><span class="cat">Parceria</span><span class="url">instagram.com/reel/DTTMXvSj6VM</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="evento" href="https://www.instagram.com/reel/DTQ_h9Wj1sw/" target="_blank" rel="noopener">
+        <span><h3>Homenagem a Dicão, Alexandre e Nayara</h3><p>Homenagem a três profissionais que fizeram parte do Darlen Lima Lustres.</p>
+        <span class="meta"><span class="cat">Evento</span><span class="url">instagram.com/reel/DTQ_h9Wj1sw</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="lustre" href="https://www.instagram.com/reel/DSvN7_RD1FJ/" target="_blank" rel="noopener">
+        <span><h3>Lustre Aurora</h3><p>A força do aço com a delicadeza das flores, para a Flor no Laço Decor.</p>
+        <span class="meta"><span class="cat">Lançamento</span><span class="url">instagram.com/reel/DSvN7_RD1FJ</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="evento" href="https://www.instagram.com/reel/DRK2hgND7SG/" target="_blank" rel="noopener">
+        <span><h3>Mulheres que Empreendem</h3><p>Darlen patrocinadora do evento com Giovanna Antonelli, no Calla Lily Eventos.</p>
+        <span class="meta"><span class="cat">Evento</span><span class="url">instagram.com/reel/DRK2hgND7SG</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="lustre" href="https://www.instagram.com/reel/DRFeeHOD3T8/" target="_blank" rel="noopener">
+        <span><h3>Dia D — lançamento do Lustre Olimpo</h3><p>Tubos de vidro acesos no Liac e Lanai Eventos.</p>
+        <span class="meta"><span class="cat">Lançamento</span><span class="url">instagram.com/reel/DRFeeHOD3T8</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="evento" href="https://www.instagram.com/reel/DQbq65TEfK4/" target="_blank" rel="noopener">
+        <span><h3>Cerimonial Party</h3><p>Festa para cerimonialistas, da montagem até a festa pronta.</p>
+        <span class="meta"><span class="cat">Evento</span><span class="url">instagram.com/reel/DQbq65TEfK4</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="lustre" href="https://www.instagram.com/reel/DP9PfmMjgZb/" target="_blank" rel="noopener">
+        <span><h3>Lustre Cata de Cristais</h3><p>Estrutura versátil e moderna, com decoração da Decorart Flores.</p>
+        <span class="meta"><span class="cat">Lançamento</span><span class="url">instagram.com/reel/DP9PfmMjgZb</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="evento" href="https://www.instagram.com/reel/DOg2n5VjxDZ/" target="_blank" rel="noopener">
+        <span><h3>Estrutura ao centro do salão</h3><p>Decoração ousada no Liac Eventos, em parceria com a Celebrar Decorações.</p>
+        <span class="meta"><span class="cat">Evento</span><span class="url">instagram.com/reel/DOg2n5VjxDZ</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="cena" href="https://www.instagram.com/reel/DOQ06jLjg-2/" target="_blank" rel="noopener">
+        <span><h3>Não direi uma palavra! Mas haverá sinais!</h3><p>Os sinais aparecem nos lustres.</p>
+        <span class="meta"><span class="cat">Darlen em cena</span><span class="url">instagram.com/reel/DOQ06jLjg-2</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="reel" data-cat="casamento" href="https://www.instagram.com/reel/DOEONnYkYvC/" target="_blank" rel="noopener">
+        <span><h3>Casamento Giovanna e Anderson</h3><p>Montagem no Eventos Algarve, decoração clássica com cristais.</p>
+        <span class="meta"><span class="cat">Casamento</span><span class="url">instagram.com/reel/DOEONnYkYvC</span></span></span>
+        <span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOBRE / BASTIDORES ================= -->
+<section class="sobre" aria-labelledby="sobre-titulo">
+  <div class="wrap">
+    <div class="sobre-grade">
+      <figure class="sobre-foto revela" style="margin-top:0;margin-bottom:0">
+        <img src="assets/flavyo-hero.jpg" alt="Flavyo sorrindo em evento, de camisa preta, com o gimbal no cinto e flores ao fundo" loading="lazy" />
+      </figure>
+      <div class="sobre-txt">
+        <div class="sec-cab revela">
+          <div class="risco"></div>
+          <h2 id="sobre-titulo">Por trás <em>da câmera</em></h2>
+        </div>
+        <p class="revela">Oi, eu sou o <strong>Flavyo</strong>, videomaker e editor de eventos em Belo Horizonte e região. Sou o <strong>editor oficial do Darlen Lima Lustres</strong>: filmo os eventos, os bastidores e as montagens, e transformo tudo em reels que contam a história de cada festa.</p>
+        <p class="revela">Meu trabalho aparece toda semana no Instagram do Darlen — casamentos, 15 anos, lançamentos de lustres e o showroom. Aqui você vê os trabalhos; no meu perfil, os bastidores de como eles nascem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= BASTIDORES ================= -->
+<section aria-labelledby="bast-titulo">
+  <div class="wrap">
+    <div class="sec-cab revela">
+      <div class="risco"></div>
+      <h2 id="bast-titulo">Bastidores <em>de verdade</em></h2>
+      <p>Eu no meio do evento, com o gimbal na mão — é daqui que os reels nascem.</p>
+    </div>
+    <div class="bastidores">
+      <figure class="revela">
+        <img src="assets/bastidor-gimbal.jpg" alt="Flavyo de perfil filmando com o celular no gimbal durante um evento" loading="lazy" />
+        <figcaption><b>Captação</b> · gimbal na mão, olho no momento</figcaption>
+      </figure>
+      <figure class="revela">
+        <img src="assets/bastidor-cenario.jpg" alt="Composição suspensa de flores brancas em evento que o Flavyo filmou" loading="lazy" />
+        <figcaption><b>No cenário</b> · composições que eu filmo de perto</figcaption>
+      </figure>
+      <figure class="larga revela">
+        <img src="assets/bastidor-lustre-jacquard.jpg" alt="Lustre de tecido jacquard floral com franjas vermelhas pendurado sob teto de vidro em salão de evento" loading="lazy" />
+        <figcaption><b>Lustre de jacquard</b> · tecido floral e franjas vermelhas no salão</figcaption>
+      </figure>
+      <figure class="larga revela">
+        <img src="assets/bastidor-filmando.jpg" alt="Flavyo filmando um casal em frente a painel decorado de festa" loading="lazy" />
+        <figcaption><b>Na festa</b> · registrando quem está celebrando</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section aria-labelledby="faq-titulo" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-cab revela">
+      <div class="risco"></div>
+      <h2 id="faq-titulo">Perguntas <em>frequentes</em></h2>
+    </div>
+    <div class="faq">
+      <details class="revela">
+        <summary>Você filma ou só edita?</summary>
+        <p>Os dois. Filmo o evento com o gimbal e edito o reels — é assim que trabalho toda semana, evento após evento. Um olhar só, do bruto ao reels pronto.</p>
+      </details>
+      <details class="revela">
+        <summary>Que tipos de evento você cobre?</summary>
+        <p>Casamentos, festas de debutantes, lançamentos, showrooms e eventos corporativos em Belo Horizonte e região, ao lado de cerimoniais, decoradores e espaços parceiros.</p>
+      </details>
+      <details class="revela">
+        <summary>O que você entrega?</summary>
+        <p>Reels verticais prontos para postar, com corte no ritmo e começo que prende. No acervo acima estão trabalhos já postados que filmei e editei.</p>
+      </details>
+      <details class="revela">
+        <summary>Como a IA entra no seu trabalho?</summary>
+        <p>Uso automação com IA para acelerar o caminho do material bruto ao vídeo pronto. A IA acelera; quem decide o que fica é o olhar de quem estava no evento.</p>
+      </details>
+      <details class="revela">
+        <summary>Onde acompanho os próximos trabalhos?</summary>
+        <p>No meu Instagram, <a href="https://www.instagram.com/_vilmar_munizz/" target="_blank" rel="noopener">@_vilmar_munizz</a>, onde os bastidores e os próximos trabalhos aparecem toda semana.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section class="contato" aria-labelledby="contato-titulo">
+  <div class="wrap">
+    <svg class="assinatura" viewBox="0 0 120 104" aria-hidden="true">
+      <path class="anel" d="M38 22 A 42 42 0 1 0 82 22" />
+      <line class="fio" x1="46" y1="14" x2="46" y2="30" />
+      <line class="fio" x1="60" y1="10" x2="60" y2="34" />
+      <line class="fio" x1="74" y1="14" x2="74" y2="30" />
+      <path class="gota" d="M46 30 c5 7 5 12 0 15 c-5 -3 -5 -8 0 -15" />
+      <path class="gota" d="M60 34 c6 8 6 14 0 17 c-6 -3 -6 -9 0 -17" />
+      <path class="gota" d="M74 30 c5 7 5 12 0 15 c-5 -3 -5 -8 0 -15" />
+      <circle class="ponto" cx="24" cy="52" r="2.6" />
+      <circle class="ponto" cx="96" cy="52" r="2.6" />
+      <circle class="ponto" cx="60" cy="94" r="2.6" />
+    </svg>
+    <h2 id="contato-titulo">Do bruto ao<br /><em>reels pronto</em></h2>
+    <p>Filmo, edito e automatizo com IA. Os bastidores, os eventos e os próximos reels estão no meu Instagram — segue lá para ver tudo de perto.</p>
+    <div class="hero-acoes">
+      <a class="btn btn-ouro" href="https://www.instagram.com/_vilmar_munizz/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+        @_vilmar_munizz
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="nome-caps">Flavyo</p>
+  Videomaker e editor de eventos · Belo Horizonte e região<br />
+  Editor oficial do Darlen Lima Lustres
+</footer>
+
+<nav class="barra" aria-label="Atalhos">
+  <a class="b-trab" href="#trabalhos">Trabalhos</a>
+  <a class="b-insta" href="https://www.instagram.com/_vilmar_munizz/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+    Instagram
+  </a>
+</nav>
+
+<script>
+(function(){
+  var caixa = document.getElementById('showreel');
+  var video = document.getElementById('showreel-video');
+  var play = document.getElementById('showreel-play');
+  if(caixa && video && play){
+    var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function sincronizar(){
+      caixa.classList.toggle('tocando', !video.paused);
+      play.setAttribute('aria-label', video.paused ? 'Assistir ao showreel' : 'Pausar o showreel');
+    }
+    video.addEventListener('play', sincronizar);
+    video.addEventListener('pause', sincronizar);
+    function alternar(){
+      if(video.paused){ var p = video.play(); if(p && p.catch) p.catch(function(){}); }
+      else video.pause();
+    }
+    play.addEventListener('click', alternar);
+    video.addEventListener('click', alternar);
+    if(!semMovimento){
+      var tentativa = video.play();
+      if(tentativa && tentativa.catch) tentativa.catch(function(){ sincronizar(); });
+    }
+    sincronizar();
+  }
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var reels = Array.prototype.slice.call(document.querySelectorAll('.reel'));
+  var contagem = document.getElementById('contagem');
+  var nomes = {
+    todos:'todos os tipos',
+    casamento:'casamentos e 15 anos',
+    lustre:'lustres e lançamentos',
+    evento:'eventos e parcerias',
+    showroom:'showroom',
+    cena:'Darlen em cena'
+  };
+  function filtrar(cat){
+    var n = 0;
+    reels.forEach(function(r){
+      var mostra = cat === 'todos' || r.getAttribute('data-cat') === cat;
+      r.hidden = !mostra;
+      if(mostra) n++;
+    });
+    chips.forEach(function(c){
+      c.setAttribute('aria-pressed', c.getAttribute('data-filtro') === cat ? 'true' : 'false');
+    });
+    contagem.innerHTML = 'Mostrando <b>reels</b> · ' + nomes[cat];
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){ filtrar(c.getAttribute('data-filtro')); });
+  });
+  filtrar('todos');
+
+  var alvos = document.querySelectorAll('.revela');
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('visivel'); obs.unobserve(e.target); }
+      });
+    }, {threshold:.12});
+    alvos.forEach(function(a){ obs.observe(a); });
+  } else {
+    alvos.forEach(function(a){ a.classList.add('visivel'); });
+  }
+})();
+</script>
+</body>
+</html>
